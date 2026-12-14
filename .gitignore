@@ -16,3 +16,6 @@
 .prettierignore
 
 /assessment/node_modules
+# Dependencies and build output
+/node_modules/
+/dist/
