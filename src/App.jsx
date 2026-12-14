@@ -24,56 +24,58 @@ function App() {
   const [records, setRecords] = useState(() => {
     const savedRecords = localStorage.getItem('healthAndFitness');
 
-    const totalIntake = records.reduce(
-      (sum, record) => sum + record.intake,
-      0
-    );
     
-    const totalBurned = records.reduce(
-      (sum, record) => sum + record.burned,
-      0
-    );
-    const pieData = records.length > 0
-    ? [
-        {
-          name: 'Calories Intake',
-          value: totalIntake
-        },
-        {
-          name: 'Calories Burned',
-          value: totalBurned
-        }
-      ]
-    : [
-        {
-          name: 'No data yet',
-          value: 1
-        }
-      ];
-
-      // Weekly date calculation
-    const today = new Date();
-
-    today.setHours(0, 0, 0, 0);
-
-    const startDate = new Date(today);
-
-    startDate.setDate(today.getDate() - 6);
-
-    const weeklyRecords = records.filter((record) => {
-      const recordDate = new Date(record.date + 'T00:00:00');
-    
-      return recordDate >= startDate && recordDate <= today;
-    });
-
-    const weeklyData = weeklyRecords.map((record) => ({
-      date: record.date,
-      intake: record.intake,
-      burned: record.burned
-    }));
   
     return savedRecords ? JSON.parse(savedRecords) : [];
   });
+
+  const totalIntake = records.reduce(
+    (sum, record) => sum + record.intake,
+    0
+  );
+  
+  const totalBurned = records.reduce(
+    (sum, record) => sum + record.burned,
+    0
+  );
+  const pieData = records.length > 0
+  ? [
+      {
+        name: 'Calories Intake',
+        value: totalIntake
+      },
+      {
+        name: 'Calories Burned',
+        value: totalBurned
+      }
+    ]
+  : [
+      {
+        name: 'No data yet',
+        value: 1
+      }
+    ];
+
+    // Weekly date calculation
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  const startDate = new Date(today);
+
+  startDate.setDate(today.getDate() - 6);
+
+  const weeklyRecords = records.filter((record) => {
+    const recordDate = new Date(record.date + 'T00:00:00');
+  
+    return recordDate >= startDate && recordDate <= today;
+  });
+
+  const weeklyData = weeklyRecords.map((record) => ({
+    date: record.date,
+    intake: record.intake,
+    burned: record.burned
+  }));
   useEffect(() => {
     localStorage.setItem(
       'healthAndFitness',
