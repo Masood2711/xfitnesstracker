@@ -13,7 +13,7 @@ import {
   Legend
 } from 'recharts';
 function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(true);
   const [formData, setFormData] = useState({
     date: '',
     intake: '',
@@ -199,7 +199,6 @@ function App() {
     </section>
 
       <section>
-        <h2>Overall Data</h2>
 
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer width="100%" height="100%">
@@ -235,8 +234,8 @@ function App() {
             records.map((record) => (
               <div className="record-card" key={record.id}>
                 <h3>{record.date}</h3>
-                <p>Calories Intake: {record.intake}</p>
-                <p>Calories Burned: {record.burned}</p>
+                <p>Calories Intake = {record.intake}</p>
+                <p>Calories Burned = {record.burned}</p>
                 <p>Description: {record.description}</p>
                 <button className="edit-button" onClick={() => handleEdit(record)}>
                   Edit
